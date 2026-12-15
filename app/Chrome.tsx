@@ -128,7 +128,7 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
             color: "#fff",
           }}
         >
-          MENU
+          Menu
         </button>
       </div>
 
