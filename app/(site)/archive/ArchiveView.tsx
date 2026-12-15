@@ -13,16 +13,34 @@ const FILTERS: { key: "all" | ArchiveCategory; label: string }[] = [
 ];
 
 export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
-  const [filter, setFilter] = useState<"all" | ArchiveCategory>("all");
+  // Several categories can be on at once; none selected means All.
+  const [selected, setSelected] = useState<ArchiveCategory[]>([]);
   const [detail, setDetail] = useState<ArchiveItem | null>(null);
   const [filterMenuOpen, setFilterMenuOpen] = useState(false);
 
   const filtered = useMemo(
-    () => (filter === "all" ? items : items.filter((d) => d.category === filter)),
-    [items, filter],
+    () => (selected.length === 0 ? items : items.filter((d) => selected.includes(d.category))),
+    [items, selected],
   );
 
-  const activeLabel = FILTERS.find((f) => f.key === filter)?.label ?? "All";
+  const isActive = (key: "all" | ArchiveCategory) =>
+    key === "all" ? selected.length === 0 : selected.includes(key);
+
+  const toggle = (key: "all" | ArchiveCategory) => {
+    if (key === "all") return setSelected([]);
+    setSelected((prev) => {
+      const next = prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key];
+      // All three on is the same as All.
+      return next.length === FILTERS.length - 1 ? [] : next;
+    });
+  };
+
+  const activeLabel =
+    selected.length === 0
+      ? "All"
+      : FILTERS.filter((f) => f.key !== "all" && selected.includes(f.key))
+          .map((f) => f.label)
+          .join(" · ");
 
   if (detail) {
     return (
@@ -66,17 +84,9 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
                 whiteSpace: "pre-line",
               }}
             >
-              {detail.brand}
+              {detail.brand || detail.title}
             </p>
-            <p style={infoText}>{detail.location}</p>
-            <p style={infoText}>{detail.result}</p>
-            <div style={infoText}>
-              {detail.scope.map((line, i) => (
-                <p key={i} style={{ margin: 0 }}>
-                  {line}
-                </p>
-              ))}
-            </div>
+            <p style={infoText}>{detail.contents}</p>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20, width: "100%" }}>
@@ -105,11 +115,12 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
         style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 52, flexWrap: "wrap" }}
       >
         {FILTERS.map((f) => {
-          const active = filter === f.key;
+          const active = isActive(f.key);
           return (
             <button
               key={f.key}
-              onClick={() => setFilter(f.key)}
+              onClick={() => toggle(f.key)}
+              aria-pressed={active}
               className="if-filterbtn"
               style={{
                 background: active ? "#c8161d" : "transparent",
@@ -163,14 +174,15 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
             }}
           >
             {FILTERS.map((f) => {
-              const active = filter === f.key;
+              const active = isActive(f.key);
               return (
                 <button
                   key={f.key}
                   onClick={() => {
-                    setFilter(f.key);
-                    setFilterMenuOpen(false);
+                    toggle(f.key);
+                    if (f.key === "all") setFilterMenuOpen(false);
                   }}
+                  aria-pressed={active}
                   style={{
                     width: "100%",
                     textAlign: "left",

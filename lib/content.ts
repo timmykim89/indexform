@@ -24,9 +24,7 @@ export type ArchiveItem = {
   title: string;
   coverImage: string | null;
   brand: string;
-  location: string;
-  result: string;
-  scope: string[];
+  contents: string;
   verticalImages: (string | null)[];
   horizontalImage: string | null;
 };
@@ -142,12 +140,8 @@ export const DEFAULT_ARCHIVE: ArchiveItem[] = [1, 2, 3, 4].map((n) => {
     title: `Archive Piece 0${n}`,
     coverImage: null,
     brand: "Brand Name",
-    location: "Store Name, Seoul",
-    result: "X Dessert Items · Y Beverages",
-    scope: [
-      "Dessert Curation · Beverage Pairing",
-      "Tasting Sheet · Design & Production",
-    ],
+    contents:
+      "Store Name, Seoul\n\nX Dessert Items · Y Beverages\n\nDessert Curation · Beverage Pairing\nTasting Sheet · Design & Production",
     verticalImages: [null, null],
     horizontalImage: null,
   };

@@ -3,7 +3,9 @@ export const apiVersion =
 
 export const dataset = process.env.NEXT_PUBLIC_SANITY_DATASET || "production";
 
-export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "";
+// The project id is public (it appears in every image URL). Falling back to it lets
+// Vercel preview deployments, which have no env vars set, show the real content.
+export const projectId = process.env.NEXT_PUBLIC_SANITY_PROJECT_ID || "cqxl6r7e";
 
 /**
  * True when a Sanity project id is configured. When false the site renders with
