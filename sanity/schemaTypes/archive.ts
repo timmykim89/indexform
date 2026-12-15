@@ -36,26 +36,34 @@ export const archive = defineType({
       type: "image",
       options: { hotspot: true },
     }),
+    // 필드 이름(brand/location/result/scope)은 그대로 두어 기존에 입력한 내용이 유지됩니다.
+    // 화면에 보이는 항목명과 입력칸 형태만 바뀝니다.
     defineField({
       name: "brand",
-      title: "브랜드명",
-      type: "string",
+      title: "Title",
+      type: "text",
+      rows: 2,
     }),
     defineField({
       name: "location",
-      title: "위치",
-      type: "string",
+      title: "Contents",
+      description: "소개 문단과 설명. 엔터로 줄을 바꾸면 사이트에도 그대로 줄바꿈됩니다.",
+      type: "text",
+      rows: 12,
     }),
     defineField({
       name: "result",
-      title: "결과물",
-      type: "string",
+      title: "Menu",
+      description: "예: Pairing HOT TEA with / 다즐링, 빅토리아 스펀지 케이크 …",
+      type: "text",
+      rows: 10,
     }),
     defineField({
       name: "scope",
-      title: "업무 범위",
+      title: "ETC",
+      description: "예: Client / Location / Role / Date, 영문 버전 등. 한 칸에 여러 줄로 써도 됩니다.",
       type: "array",
-      of: [{ type: "string" }],
+      of: [{ type: "text", rows: 6 }],
     }),
     defineField({
       name: "verticalImages",
