@@ -14,7 +14,7 @@ import {
 } from "./ui";
 
 const NAV = [
-  { href: "/", label: "Home", italic: true },
+  { href: "/", label: "Home", italic: false },
   { href: "/story", label: "Index", italic: false },
   { href: "/offer", label: "Offer", italic: false },
   { href: "/archive", label: "Archive", italic: false },
@@ -174,7 +174,16 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
               marginBottom: 48,
             }}
           >
-            <Emblem white size={34} />
+            <span
+              style={{
+                fontFamily: "'Playfair Display', serif",
+                fontSize: 25,
+                letterSpacing: "-0.01em",
+                color: "#fff",
+              }}
+            >
+              MENU
+            </span>
             <button
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
