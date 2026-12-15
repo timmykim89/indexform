@@ -12,7 +12,7 @@ import {
 const OFFER_IMAGES_QUERY = `*[_type == "offerImage"]{ slot, image }`;
 
 const ARCHIVE_QUERY = `*[_type == "archive"] | order(orderIndex asc, _createdAt asc){
-  _id, title, category, coverImage, brand, location, result, scope,
+  _id, title, category, coverImage, brand, location,
   verticalImages, horizontalImage
 }`;
 
@@ -57,8 +57,6 @@ export async function getArchive(): Promise<ArchiveItem[]> {
         coverImage?: unknown;
         brand?: string;
         location?: string;
-        result?: string;
-        scope?: string[];
         verticalImages?: unknown[];
         horizontalImage?: unknown;
       }[]
@@ -73,12 +71,7 @@ export async function getArchive(): Promise<ArchiveItem[]> {
         title: d.title ?? "",
         coverImage: imgUrl(d.coverImage, 600, 800),
         brand: d.brand ?? "",
-        // Contents is one field now. Older entries also have Menu (`result`) and
-        // ETC (`scope`); show them after Contents so nothing disappears.
-        contents: [d.location, d.result, ...(d.scope ?? [])]
-          .map((t) => (t ?? "").trim())
-          .filter(Boolean)
-          .join("\n\n"),
+        contents: d.location ?? "",
         verticalImages: [
           imgUrl(d.verticalImages?.[0], 600, 800),
           imgUrl(d.verticalImages?.[1], 600, 800),
