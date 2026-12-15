@@ -122,6 +122,7 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
             height: 22,
             marginRight: 28,
             fontFamily: "'Playfair Display', serif",
+            fontStyle: "italic",
             fontSize: 18,
             letterSpacing: "0.02em",
             color: "#fff",
