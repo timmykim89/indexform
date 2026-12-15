@@ -121,9 +121,13 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
             alignItems: "center",
             height: 22,
             marginRight: 28,
+            fontFamily: "'Playfair Display', serif",
+            fontSize: 18,
+            letterSpacing: "0.02em",
+            color: "#fff",
           }}
         >
-          <Emblem white size={22} />
+          MENU
         </button>
       </div>
 
@@ -174,16 +178,7 @@ export default function Chrome({ children }: { children: React.ReactNode }) {
               marginBottom: 48,
             }}
           >
-            <span
-              style={{
-                fontFamily: "'Playfair Display', serif",
-                fontSize: 25,
-                letterSpacing: "-0.01em",
-                color: "#fff",
-              }}
-            >
-              MENU
-            </span>
+            <Emblem white size={34} />
             <button
               onClick={() => setMenuOpen(false)}
               aria-label="Close menu"
