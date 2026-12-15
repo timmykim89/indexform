@@ -63,6 +63,7 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
                 fontSize: "clamp(24px,2.6vw,34px)",
                 color: "#c8161d",
                 lineHeight: 1.25,
+                whiteSpace: "pre-line",
               }}
             >
               {detail.brand}
@@ -241,4 +242,6 @@ const infoText: React.CSSProperties = {
   fontSize: 15,
   lineHeight: 1.6,
   color: "#c8161d",
+  whiteSpace: "pre-line",
+  overflowWrap: "anywhere",
 };
