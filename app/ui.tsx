@@ -114,8 +114,9 @@ export function ImageSlot({
         width: "100%",
         height: "100%",
         aspectRatio: ratio,
-        background: "rgba(200,22,29,0.06)",
-        border: "1px solid rgba(200,22,29,0.22)",
+        // Tint and outline only mark an empty slot; real images sit on the page bare.
+        background: src ? "transparent" : "rgba(200,22,29,0.06)",
+        border: src ? "none" : "1px solid rgba(200,22,29,0.22)",
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
