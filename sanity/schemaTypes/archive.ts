@@ -36,8 +36,7 @@ export const archive = defineType({
       type: "image",
       options: { hotspot: true },
     }),
-    // 필드 이름(brand/location/result/scope)은 그대로 두어 기존에 입력한 내용이 유지됩니다.
-    // 화면에 보이는 항목명과 입력칸 형태만 바뀝니다.
+    // 기존 필드 이름(brand/location/result/scope)은 그대로 두어 이미 입력한 내용이 유지됩니다.
     defineField({
       name: "brand",
       title: "Title",
@@ -46,24 +45,54 @@ export const archive = defineType({
     }),
     defineField({
       name: "location",
-      title: "Contents",
-      description: "소개 문단과 설명. 엔터로 줄을 바꾸면 사이트에도 그대로 줄바꿈됩니다.",
+      title: "한글",
       type: "text",
-      rows: 12,
+      rows: 14,
+      fieldset: "contents",
+    }),
+    defineField({
+      name: "locationEn",
+      title: "English",
+      type: "text",
+      rows: 14,
+      fieldset: "contents",
     }),
     defineField({
       name: "result",
-      title: "Menu",
-      description: "예: Pairing HOT TEA with / 다즐링, 빅토리아 스펀지 케이크 …",
+      title: "한글",
       type: "text",
       rows: 10,
+      fieldset: "menu",
     }),
     defineField({
+      name: "resultEn",
+      title: "English",
+      type: "text",
+      rows: 10,
+      fieldset: "menu",
+    }),
+    defineField({
+      name: "etc",
+      title: "한글",
+      type: "text",
+      rows: 6,
+      fieldset: "etc",
+    }),
+    defineField({
+      name: "etcEn",
+      title: "English",
+      type: "text",
+      rows: 6,
+      fieldset: "etc",
+    }),
+    // 예전 '업무 범위' 입력분. 내용이 있을 때만 보이고, ETC 한글 칸이 비어 있으면 사이트에 대신 표시됩니다.
+    defineField({
       name: "scope",
-      title: "ETC",
-      description: "예: Client / Location / Role / Date, 영문 버전 등. 한 칸에 여러 줄로 써도 됩니다.",
+      title: "ETC (이전 입력분)",
+      description: "예전 '업무 범위' 내용이에요. 위 ETC 한글 칸으로 옮긴 뒤 지워 주세요.",
       type: "array",
-      of: [{ type: "text", rows: 6 }],
+      of: [{ type: "text", rows: 3 }],
+      hidden: ({ value }) => !value || (Array.isArray(value) && value.length === 0),
     }),
     defineField({
       name: "verticalImages",
@@ -78,6 +107,26 @@ export const archive = defineType({
       type: "image",
       options: { hotspot: true },
     }),
+  ],
+  fieldsets: [
+    {
+      name: "contents",
+      title: "Contents",
+      description: "왼쪽 한글, 오른쪽 영문. 엔터로 나눈 줄은 사이트에도 그대로 보여요.",
+      options: { columns: 2 },
+    },
+    {
+      name: "menu",
+      title: "Menu",
+      description: "예: Pairing HOT TEA with / 다즐링, 빅토리아 스펀지 케이크",
+      options: { columns: 2 },
+    },
+    {
+      name: "etc",
+      title: "ETC",
+      description: "예: Client / Location / Role / Date",
+      options: { columns: 2 },
+    },
   ],
   orderings: [
     {

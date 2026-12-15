@@ -144,12 +144,16 @@ a:hover {
   .if-archive-filter-mobile {
     display: block !important;
   }
-  .if-archive-detail-grid {
-    grid-template-columns: 1fr !important;
-    gap: 36px !important;
-  }
-  .if-archive-detail-images-row {
+  .if-archive-detail-images {
     flex-direction: column !important;
+  }
+  .if-archive-detail-images > div {
+    flex: none !important;
+    width: 100% !important;
+  }
+  .if-archive-detail-section {
+    grid-template-columns: 1fr !important;
+    padding: 26px 0 !important;
   }
   .if-index-steps {
     flex-direction: column !important;

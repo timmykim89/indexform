@@ -46,52 +46,46 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
         >
           ← Archive
         </button>
-        <div
-          className="if-archive-detail-grid"
+        <h1
           style={{
-            display: "grid",
-            gridTemplateColumns: "minmax(0,1.3fr) minmax(0,1.4fr)",
-            gap: 56,
-            alignItems: "start",
+            margin: "0 0 40px",
+            fontFamily: "'Playfair Display', serif",
+            fontWeight: 700,
+            fontSize: "clamp(24px,2.6vw,34px)",
+            color: "#c8161d",
+            lineHeight: 1.25,
+            whiteSpace: "pre-line",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", gap: 26, minWidth: 0 }}>
-            <p
-              style={{
-                margin: 0,
-                fontFamily: "'Playfair Display', serif",
-                fontSize: "clamp(24px,2.6vw,34px)",
-                color: "#c8161d",
-                lineHeight: 1.25,
-                whiteSpace: "pre-line",
-              }}
-            >
-              {detail.brand}
-            </p>
-            <p style={infoText}>{detail.location}</p>
-            <p style={infoText}>{detail.result}</p>
-            <div style={infoText}>
-              {detail.scope.map((line, i) => (
-                <p key={i} style={{ margin: 0 }}>
-                  {line}
-                </p>
-              ))}
-            </div>
-          </div>
+          {detail.brand || detail.title}
+        </h1>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 20, width: "100%" }}>
-            <div className="if-archive-detail-images-row" style={{ display: "flex", gap: 20 }}>
-              <div style={{ flex: 1, minWidth: 0, aspectRatio: "3/4" }}>
-                <ImageSlot src={detail.verticalImages[0]} placeholder="Vertical image" />
-              </div>
-              <div style={{ flex: 1, minWidth: 0, aspectRatio: "3/4" }}>
-                <ImageSlot src={detail.verticalImages[1]} placeholder="Vertical image" />
-              </div>
-            </div>
-            <div style={{ width: "100%", aspectRatio: "7/5" }}>
-              <ImageSlot src={detail.horizontalImage} placeholder="Horizontal image" />
-            </div>
+        {/* Images: two 3:4 and one 7:5 in a single row of equal height on desktop */}
+        <div className="if-archive-detail-images" style={{ display: "flex", gap: 20, marginBottom: 72 }}>
+          <div style={{ flex: 0.75, minWidth: 0, aspectRatio: "3/4" }}>
+            <ImageSlot src={detail.verticalImages[0]} placeholder="Vertical image" />
           </div>
+          <div style={{ flex: 0.75, minWidth: 0, aspectRatio: "3/4" }}>
+            <ImageSlot src={detail.verticalImages[1]} placeholder="Vertical image" />
+          </div>
+          <div style={{ flex: 1.4, minWidth: 0, aspectRatio: "7/5" }}>
+            <ImageSlot src={detail.horizontalImage} placeholder="Horizontal image" />
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column" }}>
+          {DETAIL_SECTIONS.map(({ label, ko, en }) => {
+            const koText = detail[ko];
+            const enText = detail[en];
+            if (!koText && !enText) return null;
+            return (
+              <section key={label} className="if-archive-detail-section" style={sectionStyle}>
+                <h2 style={sectionLabel}>{label}</h2>
+                <p lang="ko" style={infoText}>{koText}</p>
+                <p lang="en" style={infoText}>{enText}</p>
+              </section>
+            );
+          })}
         </div>
       </div>
     );
@@ -235,6 +229,31 @@ export default function ArchiveView({ items }: { items: ArchiveItem[] }) {
     </div>
   );
 }
+
+const DETAIL_SECTIONS = [
+  { label: "Contents", ko: "contentsKo", en: "contentsEn" },
+  { label: "Menu", ko: "menuKo", en: "menuEn" },
+  { label: "ETC", ko: "etcKo", en: "etcEn" },
+] as const satisfies readonly { label: string; ko: keyof ArchiveItem; en: keyof ArchiveItem }[];
+
+// Label | 한글 | English on desktop; stacked (label, 한글, English) on mobile via globals.css.
+const sectionStyle: React.CSSProperties = {
+  display: "grid",
+  gridTemplateColumns: "120px minmax(0,1fr) minmax(0,1fr)",
+  columnGap: 48,
+  rowGap: 14,
+  padding: "32px 0",
+  borderTop: "1px solid rgba(200,22,29,0.35)",
+};
+
+const sectionLabel: React.CSSProperties = {
+  margin: 0,
+  fontFamily: "'Cormorant Garamond', serif",
+  fontWeight: 500,
+  fontSize: 15,
+  letterSpacing: "0.06em",
+  color: "#c8161d",
+};
 
 const infoText: React.CSSProperties = {
   margin: 0,
