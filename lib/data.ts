@@ -12,8 +12,7 @@ import {
 const OFFER_IMAGES_QUERY = `*[_type == "offerImage"]{ slot, image }`;
 
 const ARCHIVE_QUERY = `*[_type == "archive"] | order(orderIndex asc, _createdAt asc){
-  _id, title, category, coverImage, brand, location, locationEn, result, resultEn,
-  etc, etcEn, scope,
+  _id, title, category, coverImage, brand, location, result, scope,
   verticalImages, horizontalImage
 }`;
 
@@ -58,11 +57,7 @@ export async function getArchive(): Promise<ArchiveItem[]> {
         coverImage?: unknown;
         brand?: string;
         location?: string;
-        locationEn?: string;
         result?: string;
-        resultEn?: string;
-        etc?: string;
-        etcEn?: string;
         scope?: string[];
         verticalImages?: unknown[];
         horizontalImage?: unknown;
@@ -78,13 +73,12 @@ export async function getArchive(): Promise<ArchiveItem[]> {
         title: d.title ?? "",
         coverImage: imgUrl(d.coverImage, 600, 800),
         brand: d.brand ?? "",
-        contentsKo: d.location ?? "",
-        contentsEn: d.locationEn ?? "",
-        menuKo: d.result ?? "",
-        menuEn: d.resultEn ?? "",
-        // Older entries kept ETC as a list in `scope`; use it until `etc` is filled in.
-        etcKo: d.etc || (d.scope ?? []).join("\n"),
-        etcEn: d.etcEn ?? "",
+        // Contents is one field now. Older entries also have Menu (`result`) and
+        // ETC (`scope`); show them after Contents so nothing disappears.
+        contents: [d.location, d.result, ...(d.scope ?? [])]
+          .map((t) => (t ?? "").trim())
+          .filter(Boolean)
+          .join("\n\n"),
         verticalImages: [
           imgUrl(d.verticalImages?.[0], 600, 800),
           imgUrl(d.verticalImages?.[1], 600, 800),
